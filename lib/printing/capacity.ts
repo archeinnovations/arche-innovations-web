@@ -41,7 +41,8 @@ export function addWorkingDays(s: Schedule, from: Date, n: number): Date {
  */
 export function earliestReady(s: Schedule, jobHours: number, rush: boolean, today = new Date()): Date {
   let remaining = s.queueHours * (rush ? s.rushQueueFraction : 1) + jobHours;
-  let d = startOfDay(today);
+  // Review and quote confirmation come first; printing starts the day after.
+  let d = addWorkingDays(s, today, s.reviewDays);
   for (let i = 0; i < 800; i++) {
     d = nextDay(d);
     remaining -= hoursOn(s, d);
@@ -97,4 +98,41 @@ export function lastWorkingDayOnOrBefore(s: Schedule, d: Date): Date {
 export function needByLabel(s: Schedule, d: Date): string {
   if (isWorkingDay(s, d)) return formatDate(d);
   return `${formatDate(d)} (we are closed that day, so we plan to have it ready by ${formatDate(lastWorkingDayOnOrBefore(s, d))})`;
+}
+
+/** Mon-Fri only, for mail transit (the post does not follow our shop days). */
+export function addWeekdays(from: Date, n: number): Date {
+  let d = startOfDay(from);
+  let left = n;
+  for (let i = 0; i < 800 && left > 0; i++) {
+    d = nextDay(d);
+    const w = d.getDay();
+    if (w !== 0 && w !== 6) left--;
+  }
+  return d;
+}
+
+/** First working day on or after `d`. */
+function workingOnOrAfter(s: Schedule, d: Date): Date {
+  let x = startOfDay(d);
+  for (let i = 0; i < 800 && !isWorkingDay(s, x); i++) x = nextDay(x);
+  return x;
+}
+
+export type ScanTimeline = {
+  /** Day we have the part in hand. */
+  received: Date;
+  /** Earliest day the scan file is delivered. */
+  fileReady: Date;
+  /** Earliest day the part is back with the customer, when mailed back. */
+  partBack: Date;
+};
+
+/** Scan timeline: confirm quote, part reaches us, scan and process, then return mail. */
+export function scanTimeline(s: Schedule, inbound: "mail" | "dropoff", expedite: boolean, today = new Date()): ScanTimeline {
+  const review = addWorkingDays(s, today, s.scan.reviewDays);
+  const received = workingOnOrAfter(s, inbound === "mail" ? addWeekdays(review, s.scan.mailInDays) : review);
+  const fileReady = addWorkingDays(s, received, expedite ? s.scan.expediteDays : s.scan.standardDays);
+  const shipped = addWorkingDays(s, fileReady, 1);
+  return { received, fileReady, partBack: addWeekdays(shipped, s.scan.returnMailDays) };
 }

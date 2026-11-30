@@ -110,7 +110,20 @@ export const schedule = {
   handoffDays: 1,
   /** Rush orders skip ahead: only this fraction of the queue counts. */
   rushQueueFraction: 0.25,
-  /** Working days from today to the earliest scan or scan-to-CAD delivery. */
-  scanLeadDays: 3,
+  /** Working days to review a print file and confirm the quote before printing starts. */
+  reviewDays: 1,
+  /** Scan jobs: the part has to reach us first. */
+  scan: {
+    /** Working days to confirm the quote and send shipping instructions. */
+    reviewDays: 1,
+    /** Weekdays for the customer's part to arrive by mail (0 for local drop-off). */
+    mailInDays: 3,
+    /** Working days from receiving the part to delivering the scan file. */
+    standardDays: 5,
+    /** Same, when the customer pays the expedite fee. */
+    expediteDays: 2,
+    /** Weekdays for the part to travel back when mailed to the customer. */
+    returnMailDays: 3,
+  },
 };
 export type Schedule = typeof schedule;
