@@ -23,11 +23,9 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
   const [material, setMaterial] = useState("");
   const [needBy, setNeedBy] = useState("asap");
   const [name, setName] = useState("");
-  const [inbound, setInbound] = useState<"mail" | "dropoff">("mail");
   const [expedite, setExpedite] = useState(false);
-  const [back, setBack] = useState<"file" | "mail" | "pickup">("file");
 
-  const t = scanTimeline(schedule, inbound, expedite);
+  const t = scanTimeline(schedule, expedite);
   const earliest = t.fileReady;
   const chosen = needBy !== "asap" && isSelectable(schedule, parseKey(needBy), earliest) ? needBy : "asap";
   const chosenLabel = chosen === "asap" ? "As soon as possible" : needByLabel(schedule, parseKey(chosen));
@@ -40,11 +38,10 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
     `Approx. size (L x W x H): ${size || "(please add)"}`,
     `What it does / how it is used: ${use || "(please add)"}`,
     `Material or finish, if known: ${material || "(unknown)"}`,
-    `Getting the part to us: ${inbound === "mail" ? "I will mail it" : "I will drop it off"}`,
+    "Shipping: I will send the part in my own box with the prepaid label you email me after I approve the quote, and you will ship it back to me.",
     `Turnaround: ${expedite ? "Expedited (fee applies)" : "Standard"}`,
-    `After scanning: ${back === "file" ? "File only, keep or dispose of the part per our agreement" : back === "mail" ? "Mail the part back" : "I will pick it up"}`,
     `Needed by: ${chosenLabel}`,
-    `Earliest scan-file date shown: ${formatDate(earliest)}${back === "mail" ? `; part back about ${formatDate(t.partBack)}` : ""}`,
+    `Earliest scan-file date shown: ${formatDate(earliest)}; part back about ${formatDate(t.partBack)}`,
     `Name: ${name}`,
     "",
     "I will attach photos of the part (several angles, with a ruler or coin for scale).",
@@ -78,23 +75,17 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
         <textarea className={field + " mt-1 h-24"} value={use} onChange={(e) => setUse(e.target.value)} />
       </label>
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        <label className="block text-sm">
-          <span className="text-zinc-400">How will the part reach us?</span>
-          <select className={field + " mt-1"} value={inbound} onChange={(e) => setInbound(e.target.value as "mail" | "dropoff")}>
-            <option value="mail">I will mail it (about {sc.mailInDays} business days)</option>
-            <option value="dropoff">I will drop it off locally</option>
-          </select>
-        </label>
-        <label className="block text-sm">
-          <span className="text-zinc-400">After scanning</span>
-          <select className={field + " mt-1"} value={back} onChange={(e) => setBack(e.target.value as "file" | "mail" | "pickup")}>
-            <option value="file">I only need the file</option>
-            <option value="mail">Mail my part back</option>
-            <option value="pickup">I will pick it up</option>
-          </select>
-        </label>
-        <label className="flex items-center gap-3 text-sm text-zinc-300 sm:col-span-2">
+      <div className="space-y-3">
+        <div className="text-sm rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-zinc-400 space-y-1">
+          <div className="text-white font-semibold">How shipping works</div>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>You send this request. We reply within a working day with a quote.</li>
+            <li>When you approve it, we email a prepaid shipping label.</li>
+            <li>You pack the part in your own box, add the label, and ship it. Please insure valuable parts and wrap them well.</li>
+            <li>We scan it, then ship the part back to you. Shipping both ways is included in the quote.</li>
+          </ol>
+        </div>
+        <label className="flex items-center gap-3 text-sm text-zinc-300">
           <input type="checkbox" checked={expedite} onChange={(e) => setExpedite(e.target.checked)} className="accent-red-800 w-4 h-4" />
           Expedite: scan file {sc.expediteDays} working days after we receive the part instead of {sc.standardDays} (fee applies, confirmed in your quote)
         </label>
@@ -103,14 +94,12 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
       <div className="text-sm space-y-1 rounded-xl bg-zinc-950 border border-zinc-800 p-4">
         <div>
           Earliest scan file: <span className="text-white">{formatDate(earliest)}</span>
-          <span className="text-zinc-500"> (we receive your part about {formatDate(t.received)})</span>
+          <span className="text-zinc-500"> (we receive your part about {formatDate(t.received)}, if you ship within {sc.customerShipDays} business day of approving)</span>
         </div>
-        {back === "mail" && (
-          <div>
-            Part back with you: <span className="text-white">about {formatDate(t.partBack)}</span>
-            <span className="text-zinc-500"> (ships the next working day after we finish, about {sc.returnMailDays} business days in the mail)</span>
-          </div>
-        )}
+        <div>
+          Part back with you: <span className="text-white">about {formatDate(t.partBack)}</span>
+          <span className="text-zinc-500"> (ships the next working day after we finish, about {sc.returnMailDays} business days in the mail)</span>
+        </div>
         {modeled && (
           <div className="text-zinc-500">Modeling and printing are quoted separately, so dates above are for the scan file only.</div>
         )}
@@ -133,7 +122,7 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
         Request a quote by email
       </a>
       <p className="text-xs text-zinc-500">
-        Opens your email app with these details. Attach photos from several angles, with a ruler or coin for scale. We reply within a working day with a firm quote and shipping instructions. Please do not mail anything until we confirm.
+        Opens your email app with these details. Attach photos from several angles, with a ruler or coin for scale. Please do not mail anything until we confirm the quote and email your label.
       </p>
     </div>
   );

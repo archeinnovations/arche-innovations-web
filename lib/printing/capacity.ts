@@ -128,11 +128,15 @@ export type ScanTimeline = {
   partBack: Date;
 };
 
-/** Scan timeline: confirm quote, part reaches us, scan and process, then return mail. */
-export function scanTimeline(s: Schedule, inbound: "mail" | "dropoff", expedite: boolean, today = new Date()): ScanTimeline {
+/**
+ * Scan timeline: confirm quote, customer packs and ships in their own box, part arrives,
+ * scan and process, then we ship the part back.
+ */
+export function scanTimeline(s: Schedule, expedite: boolean, today = new Date()): ScanTimeline {
   const review = addWorkingDays(s, today, s.scan.reviewDays);
-  const received = workingOnOrAfter(s, inbound === "mail" ? addWeekdays(review, s.scan.mailInDays) : review);
+  const shipped = addWeekdays(review, s.scan.customerShipDays);
+  const received = workingOnOrAfter(s, addWeekdays(shipped, s.scan.mailInDays));
   const fileReady = addWorkingDays(s, received, expedite ? s.scan.expediteDays : s.scan.standardDays);
-  const shipped = addWorkingDays(s, fileReady, 1);
-  return { received, fileReady, partBack: addWeekdays(shipped, s.scan.returnMailDays) };
+  const sentBack = addWorkingDays(s, fileReady, 1);
+  return { received, fileReady, partBack: addWeekdays(sentBack, s.scan.returnMailDays) };
 }

@@ -116,7 +116,9 @@ export const schedule = {
   scan: {
     /** Working days to confirm the quote and send shipping instructions. */
     reviewDays: 1,
-    /** Weekdays for the customer's part to arrive by mail (0 for local drop-off). */
+    /** Weekdays for the customer to approve the quote, print the label, pack, and ship. */
+    customerShipDays: 1,
+    /** Weekdays for the part to arrive by mail. */
     mailInDays: 3,
     /** Working days from receiving the part to delivering the scan file. */
     standardDays: 5,

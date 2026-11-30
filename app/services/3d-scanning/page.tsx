@@ -87,6 +87,7 @@ export default async function Page() {
             <ul className="space-y-2 list-disc pl-5">
               <li>Shiny, dark, or transparent surfaces and very thin features are harder and can cost more.</li>
               <li>We do not take safety-critical, aerospace, or certified-inspection work, and we do not offer tolerance guarantees. Parts are suited to replacement and fit.</li>
+              <li>You send the part in your own box using a prepaid label we email after you approve the quote, and we ship it back to you.</li>
               <li>We confirm scope and price before we start.</li>
               <li>Every job is checked by an adult before it ships.</li>
             </ul>
