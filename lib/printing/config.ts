@@ -94,3 +94,23 @@ export const rates = {
   estimateTolerance: 0.25,
   contactEmail: "admin@archeinnovations.net",
 };
+
+/**
+ * Shop schedule: drives the "earliest ready date" on the quote pages.
+ * PLACEHOLDERS. Update queueHours whenever the backlog changes.
+ */
+export const schedule = {
+  /** Print-hours of work already queued ahead of a new order. */
+  queueHours: 80,
+  /** Print-hours the farm can complete per day, by weekday (0 = Sunday ... 6 = Saturday). */
+  hoursPerWeekday: [0, 40, 40, 40, 40, 40, 40],
+  /** Days we are closed, as YYYY-MM-DD (holidays, travel, school events). */
+  blackoutDates: [] as string[],
+  /** Working days for finishing, inspection, and handoff after printing completes. */
+  handoffDays: 1,
+  /** Rush orders skip ahead: only this fraction of the queue counts. */
+  rushQueueFraction: 0.25,
+  /** Working days from today to the earliest scan or scan-to-CAD delivery. */
+  scanLeadDays: 3,
+};
+export type Schedule = typeof schedule;

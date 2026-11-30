@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ScanRequest from "./ScanRequest";
+import { getCapacity } from "@/lib/printing/capacity";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "3D Scanning and Scan-to-CAD",
@@ -26,7 +29,8 @@ const tiers = [
   },
 ];
 
-export default function Page() {
+export default async function Page() {
+  const schedule = await getCapacity();
   return (
     <main className="min-h-screen bg-black text-white">
       <header className="flex items-center justify-between px-8 py-6 border-b border-zinc-800">
@@ -65,7 +69,7 @@ export default function Page() {
 
       <section className="px-8 pb-16 max-w-3xl mx-auto">
         <h2 className="text-2xl font-bold mb-4">Request a quote</h2>
-        <ScanRequest />
+        <ScanRequest schedule={schedule} />
       </section>
 
       <section className="px-8 py-14 bg-zinc-950">

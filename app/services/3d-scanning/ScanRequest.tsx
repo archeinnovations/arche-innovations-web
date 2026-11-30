@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import type { Schedule } from "@/lib/printing/config";
+import { addWorkingDays, availableDates, dateKey, formatDate } from "@/lib/printing/capacity";
 
 const field = "w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-white focus:border-red-800 focus:outline-none";
 const EMAIL = "admin@archeinnovations.net";
@@ -12,14 +14,19 @@ const tiers = [
   { id: "unsure", label: "Not sure yet" },
 ];
 
-export default function ScanRequest() {
+export default function ScanRequest({ schedule }: { schedule: Schedule }) {
   const [tier, setTier] = useState("unsure");
   const [what, setWhat] = useState("");
   const [size, setSize] = useState("");
   const [use, setUse] = useState("");
   const [material, setMaterial] = useState("");
-  const [needBy, setNeedBy] = useState("");
+  const [needBy, setNeedBy] = useState("asap");
   const [name, setName] = useState("");
+
+  const earliest = addWorkingDays(schedule, new Date(), schedule.scanLeadDays);
+  const dates = availableDates(schedule, earliest);
+  const chosen = needBy !== "asap" && dates.some((d) => dateKey(d) === needBy) ? needBy : "asap";
+  const chosenLabel = chosen === "asap" ? "As soon as possible" : formatDate(dates.find((d) => dateKey(d) === chosen)!);
 
   const body = [
     `Service: ${tiers.find((t) => t.id === tier)?.label}`,
@@ -27,7 +34,7 @@ export default function ScanRequest() {
     `Approx. size (L x W x H): ${size || "(please add)"}`,
     `What it does / how it is used: ${use || "(please add)"}`,
     `Material or finish, if known: ${material || "(unknown)"}`,
-    `Needed by: ${needBy || "(flexible)"}`,
+    `Needed by: ${chosenLabel} (earliest ready date shown: ${formatDate(earliest)})`,
     `Name: ${name}`,
     "",
     "I will attach photos of the part (several angles, with a ruler or coin for scale).",
@@ -63,7 +70,12 @@ export default function ScanRequest() {
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="block text-sm">
           <span className="text-zinc-400">Needed by</span>
-          <input className={field + " mt-1"} value={needBy} onChange={(e) => setNeedBy(e.target.value)} placeholder="optional" />
+          <select className={field + " mt-1"} value={chosen} onChange={(e) => setNeedBy(e.target.value)}>
+            <option value="asap">As soon as possible (about {formatDate(earliest)})</option>
+            {dates.map((d) => (
+              <option key={dateKey(d)} value={dateKey(d)}>{formatDate(d)}</option>
+            ))}
+          </select>
         </label>
         <label className="block text-sm">
           <span className="text-zinc-400">Your name</span>
