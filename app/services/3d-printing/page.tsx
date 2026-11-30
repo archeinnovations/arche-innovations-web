@@ -66,6 +66,16 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="px-8 py-14">
+        <div className="max-w-3xl mx-auto bg-zinc-900 border border-zinc-800 rounded-2xl p-8 text-center">
+          <div className="text-sm text-red-800 font-medium mb-2">A family business</div>
+          <h2 className="text-2xl font-bold mb-4">Every print helps raise the next generation of makers</h2>
+          <p className="text-zinc-400 leading-relaxed">
+            Archē is run from our home, and our kids are part of the work: packing orders, finishing parts, and learning 3D scanning, CAD, and printing hands-on. What you pay for a print supports their education as future innovators and engineers. Thank you for helping them build real skills with real customers.
+          </p>
+        </div>
+      </section>
+
       <footer className="px-8 py-8 border-t border-zinc-800 text-center text-zinc-600 text-sm">
         © 2026 Archē Innovations — Small beginnings. Real solutions.
       </footer>
