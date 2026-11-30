@@ -85,7 +85,6 @@ export default function Page() {
               <li>We do not take safety-critical, aerospace, or certified-inspection work, and we do not offer tolerance guarantees. Parts are suited to replacement and fit.</li>
               <li>We confirm scope and price before we start.</li>
               <li>Every job is checked by an adult before it ships.</li>
-              <li>Archē is an independent family business and is not affiliated with any employer.</li>
             </ul>
           </div>
         </div>
