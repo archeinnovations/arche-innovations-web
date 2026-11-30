@@ -18,7 +18,7 @@ const iso = (d: Date) =>
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
 
 const hoursOn = (s: Schedule, d: Date) => (s.blackoutDates.includes(iso(d)) ? 0 : s.hoursPerWeekday[d.getDay()] ?? 0);
-const isWorkingDay = (s: Schedule, d: Date) => hoursOn(s, d) > 0;
+export const isWorkingDay = (s: Schedule, d: Date) => hoursOn(s, d) > 0;
 
 function nextDay(d: Date): Date {
   return new Date(d.getTime() + DAY);
@@ -73,10 +73,28 @@ export function parseKey(k: string): Date {
 /** How far ahead a date can be requested. */
 export const MAX_DAYS_AHEAD = 120;
 
-/** True when `d` is a working day on or after `earliest`, within the booking window. */
+/**
+ * True when `d` can be picked as a deadline: on or after the earliest ready date and
+ * inside the booking window. Closed days are allowed, because a deadline is when the
+ * customer needs the part, not a day we work.
+ */
 export function isSelectable(s: Schedule, d: Date, earliest: Date): boolean {
+  void s;
   const day = startOfDay(d);
   const first = startOfDay(earliest);
   const last = new Date(first.getTime() + MAX_DAYS_AHEAD * DAY);
-  return day >= first && day <= last && isWorkingDay(s, day);
+  return day >= first && day <= last;
+}
+
+/** The last working day on or before `d` (we plan to finish by then). */
+export function lastWorkingDayOnOrBefore(s: Schedule, d: Date): Date {
+  let x = startOfDay(d);
+  for (let i = 0; i < 800 && !isWorkingDay(s, x); i++) x = new Date(x.getTime() - DAY);
+  return x;
+}
+
+/** Deadline text, with a note when the chosen day is one we are closed. */
+export function needByLabel(s: Schedule, d: Date): string {
+  if (isWorkingDay(s, d)) return formatDate(d);
+  return `${formatDate(d)} (we are closed that day, so we plan to have it ready by ${formatDate(lastWorkingDayOnOrBefore(s, d))})`;
 }

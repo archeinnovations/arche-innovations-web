@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Schedule } from "@/lib/printing/config";
-import { addWorkingDays, formatDate, isSelectable, parseKey } from "@/lib/printing/capacity";
+import { addWorkingDays, formatDate, isSelectable, needByLabel, parseKey } from "@/lib/printing/capacity";
 import DatePicker from "../_components/DatePicker";
 
 const field = "w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-white focus:border-red-800 focus:outline-none";
@@ -26,7 +26,7 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
 
   const earliest = addWorkingDays(schedule, new Date(), schedule.scanLeadDays);
   const chosen = needBy !== "asap" && isSelectable(schedule, parseKey(needBy), earliest) ? needBy : "asap";
-  const chosenLabel = chosen === "asap" ? "As soon as possible" : formatDate(parseKey(chosen));
+  const chosenLabel = chosen === "asap" ? "As soon as possible" : needByLabel(schedule, parseKey(chosen));
 
   const body = [
     `Service: ${tiers.find((t) => t.id === tier)?.label}`,

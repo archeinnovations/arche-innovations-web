@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Schedule } from "@/lib/printing/config";
-import { MAX_DAYS_AHEAD, dateKey, formatDate, isSelectable, parseKey } from "@/lib/printing/capacity";
+import { MAX_DAYS_AHEAD, dateKey, formatDate, isSelectable, isWorkingDay, needByLabel, parseKey } from "@/lib/printing/capacity";
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const noon = (y: number, m: number, d: number) => new Date(y, m, d, 12);
@@ -57,19 +57,22 @@ export default function DatePicker({
           const key = dateKey(d);
           const ok = isSelectable(schedule, d, earliest);
           const on = selected === key;
+          const closed = !isWorkingDay(schedule, d);
           return (
             <button
               key={key}
               type="button"
               disabled={!ok}
               aria-pressed={on}
-              aria-label={`${formatDate(d)}${ok ? "" : ", unavailable"}`}
+              aria-label={`${formatDate(d)}${!ok ? ", unavailable" : closed ? ", we are closed, can still be your deadline" : ""}`}
               onClick={() => onChange(key)}
               className={`h-9 rounded-lg text-sm transition ${
                 on
                   ? "bg-red-800 text-white font-semibold"
                   : ok
-                    ? "bg-zinc-800 text-white hover:bg-zinc-700"
+                    ? closed
+                      ? "bg-zinc-900 text-zinc-500 border border-dashed border-zinc-700 hover:bg-zinc-800"
+                      : "bg-zinc-800 text-white hover:bg-zinc-700"
                     : "text-zinc-700 cursor-not-allowed"
               }`}
             >
@@ -78,8 +81,9 @@ export default function DatePicker({
           );
         })}
       </div>
-      <div className="flex items-center justify-between text-xs text-zinc-500 pt-1">
-        <span>{selected ? `Selected: ${formatDate(parseKey(selected))}` : "No date picked: as soon as possible"}</span>
+      <p className="text-xs text-zinc-500">Dashed days are days we are closed. You can still pick one as your deadline.</p>
+      <div className="flex items-start justify-between gap-3 text-xs text-zinc-500 pt-1">
+        <span>{selected ? `Needed by: ${needByLabel(schedule, parseKey(selected))}` : "No date picked: as soon as possible"}</span>
         <button
           type="button"
           className={selected ? "text-red-500 hover:text-red-400" : "invisible"}

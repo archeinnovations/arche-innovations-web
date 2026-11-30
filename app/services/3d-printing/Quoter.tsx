@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { materials, rates, type Schedule } from "@/lib/printing/config";
-import { earliestReady, formatDate, isSelectable, parseKey } from "@/lib/printing/capacity";
+import { earliestReady, formatDate, isSelectable, needByLabel, parseKey } from "@/lib/printing/capacity";
 import DatePicker from "../_components/DatePicker";
 import { analyzeStl, type MeshMetrics } from "@/lib/printing/stl";
 import { estimate, type MaterialMode, type Supports } from "@/lib/printing/estimate";
@@ -71,7 +71,7 @@ export default function Quoter({ schedule }: { schedule: Schedule }) {
 
   const earliest = est ? earliestReady(schedule, est.hoursEach * qty, rush) : null;
   const chosen = earliest && needBy !== "asap" && isSelectable(schedule, parseKey(needBy), earliest) ? needBy : "asap";
-  const chosenLabel = chosen === "asap" ? "As soon as possible" : formatDate(parseKey(chosen));
+  const chosenLabel = chosen === "asap" ? "As soon as possible" : needByLabel(schedule, parseKey(chosen));
 
   const stock = materials.filter((m) => m.inStock);
   const mat = materials.find((m) => m.id === materialId);
