@@ -21,7 +21,8 @@ export default function Page() {
         </Link>
         <nav className="flex gap-8 text-sm text-zinc-400">
           <Link href="/#projects" className="hover:text-white transition">Projects</Link>
-          <a href="/services/3d-printing" className="text-white">3D Printing</a>
+          <Link href="/services/3d-printing" className="text-white">3D Printing</Link>
+          <Link href="/services/3d-scanning" className="hover:text-white transition">3D Scanning</Link>
         </nav>
       </header>
 

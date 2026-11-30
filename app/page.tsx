@@ -15,6 +15,7 @@ export default function Home() {
           <a href="#projects" className="hover:text-white transition">Projects</a>
           <a href="#about" className="hover:text-white transition">About</a>
           <a href="/services/3d-printing" className="hover:text-white transition">3D Printing</a>
+          <a href="/services/3d-scanning" className="hover:text-white transition">3D Scanning</a>
           <a href="#support" className="hover:text-white transition">Support</a>
         </nav>
       </header>
