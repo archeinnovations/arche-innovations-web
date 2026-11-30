@@ -63,3 +63,20 @@ export function availableDates(s: Schedule, from: Date, count = 30): Date[] {
 
 export const dateKey = iso;
 export const formatDate = (d: Date) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+
+/** Parse a YYYY-MM-DD key back into a local date (noon, DST-safe). */
+export function parseKey(k: string): Date {
+  const [y, m, d] = k.split("-").map(Number);
+  return new Date(y, m - 1, d, 12);
+}
+
+/** How far ahead a date can be requested. */
+export const MAX_DAYS_AHEAD = 120;
+
+/** True when `d` is a working day on or after `earliest`, within the booking window. */
+export function isSelectable(s: Schedule, d: Date, earliest: Date): boolean {
+  const day = startOfDay(d);
+  const first = startOfDay(earliest);
+  const last = new Date(first.getTime() + MAX_DAYS_AHEAD * DAY);
+  return day >= first && day <= last && isWorkingDay(s, day);
+}

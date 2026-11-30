@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { materials, rates, type Schedule } from "@/lib/printing/config";
-import { availableDates, dateKey, earliestReady, formatDate } from "@/lib/printing/capacity";
+import { earliestReady, formatDate, isSelectable, parseKey } from "@/lib/printing/capacity";
+import DatePicker from "../_components/DatePicker";
 import { analyzeStl, type MeshMetrics } from "@/lib/printing/stl";
 import { estimate, type MaterialMode, type Supports } from "@/lib/printing/estimate";
 
@@ -69,9 +70,8 @@ export default function Quoter({ schedule }: { schedule: Schedule }) {
   );
 
   const earliest = est ? earliestReady(schedule, est.hoursEach * qty, rush) : null;
-  const dates = earliest ? availableDates(schedule, earliest) : [];
-  const chosen = needBy !== "asap" && dates.some((d) => dateKey(d) === needBy) ? needBy : "asap";
-  const chosenLabel = chosen === "asap" || !earliest ? "As soon as possible" : formatDate(dates.find((d) => dateKey(d) === chosen)!);
+  const chosen = earliest && needBy !== "asap" && isSelectable(schedule, parseKey(needBy), earliest) ? needBy : "asap";
+  const chosenLabel = chosen === "asap" ? "As soon as possible" : formatDate(parseKey(chosen));
 
   const stock = materials.filter((m) => m.inStock);
   const mat = materials.find((m) => m.id === materialId);
@@ -259,15 +259,8 @@ export default function Quoter({ schedule }: { schedule: Schedule }) {
                   <div className="text-sm text-zinc-400">
                     Earliest ready date: <span className="text-white">{formatDate(earliest)}</span>
                   </div>
-                  <label className="block text-sm">
-                    <span className="text-zinc-400">When do you need it?</span>
-                    <select className={field + " mt-1"} value={chosen} onChange={(e) => setNeedBy(e.target.value)}>
-                      <option value="asap">As soon as possible</option>
-                      {dates.map((d) => (
-                        <option key={dateKey(d)} value={dateKey(d)}>{formatDate(d)}</option>
-                      ))}
-                    </select>
-                  </label>
+                  <div className="text-sm text-zinc-400">When do you need it?</div>
+                  <DatePicker schedule={schedule} earliest={earliest} value={chosen} onChange={setNeedBy} />
                   <p className="text-xs text-zinc-500">Our queue sets the earliest date. We confirm the final date in our reply.</p>
                 </div>
               )}

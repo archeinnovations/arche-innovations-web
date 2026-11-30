@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import type { Schedule } from "@/lib/printing/config";
-import { addWorkingDays, availableDates, dateKey, formatDate } from "@/lib/printing/capacity";
+import { addWorkingDays, formatDate, isSelectable, parseKey } from "@/lib/printing/capacity";
+import DatePicker from "../_components/DatePicker";
 
 const field = "w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-white focus:border-red-800 focus:outline-none";
 const EMAIL = "admin@archeinnovations.net";
@@ -24,9 +25,8 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
   const [name, setName] = useState("");
 
   const earliest = addWorkingDays(schedule, new Date(), schedule.scanLeadDays);
-  const dates = availableDates(schedule, earliest);
-  const chosen = needBy !== "asap" && dates.some((d) => dateKey(d) === needBy) ? needBy : "asap";
-  const chosenLabel = chosen === "asap" ? "As soon as possible" : formatDate(dates.find((d) => dateKey(d) === chosen)!);
+  const chosen = needBy !== "asap" && isSelectable(schedule, parseKey(needBy), earliest) ? needBy : "asap";
+  const chosenLabel = chosen === "asap" ? "As soon as possible" : formatDate(parseKey(chosen));
 
   const body = [
     `Service: ${tiers.find((t) => t.id === tier)?.label}`,
@@ -68,15 +68,12 @@ export default function ScanRequest({ schedule }: { schedule: Schedule }) {
         <textarea className={field + " mt-1 h-24"} value={use} onChange={(e) => setUse(e.target.value)} />
       </label>
       <div className="grid sm:grid-cols-2 gap-4">
-        <label className="block text-sm">
-          <span className="text-zinc-400">Needed by</span>
-          <select className={field + " mt-1"} value={chosen} onChange={(e) => setNeedBy(e.target.value)}>
-            <option value="asap">As soon as possible (about {formatDate(earliest)})</option>
-            {dates.map((d) => (
-              <option key={dateKey(d)} value={dateKey(d)}>{formatDate(d)}</option>
-            ))}
-          </select>
-        </label>
+        <div className="text-sm sm:col-span-2">
+          <span className="text-zinc-400">Needed by (earliest about {formatDate(earliest)})</span>
+          <div className="mt-1">
+            <DatePicker schedule={schedule} earliest={earliest} value={chosen} onChange={setNeedBy} />
+          </div>
+        </div>
         <label className="block text-sm">
           <span className="text-zinc-400">Your name</span>
           <input className={field + " mt-1"} value={name} onChange={(e) => setName(e.target.value)} />
