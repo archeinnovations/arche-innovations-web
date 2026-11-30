@@ -20,6 +20,7 @@ Faith-rooted open innovation studio website built with Next.js, TypeScript, and 
 ## Current Pages
 - / (home) — app/page.tsx
 - /projects/ebo-mini-track — app/projects/ebo-mini-track/page.tsx
+- /services/3d-printing — app/services/3d-printing/page.tsx (STL quote tool; rates and printers in lib/printing/config.ts)
 
 ## Images in /public
 - ebo-mini-track-hero.png — project infographic
