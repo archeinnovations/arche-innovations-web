@@ -50,10 +50,12 @@ export function estimate(i: Inputs): Estimate {
   const supportMult = 1 + rates.supportExtra[i.supports];
   const extruded = (shell + inner * (i.infill / 100)) * supportMult;
 
-  const gramsEach = (extruded / 1000) * mat.density * rates.wasteFactor;
+  const gramsEach =
+    (extruded / 1000) * mat.density * rates.wasteFactor * rates.calibration.weight * rates.safetyMargin.weight;
   const layers = sizeMm[2] / i.layerHeight;
   const secs = extruded / mat.effectiveFlow + layers * rates.layerOverheadSec;
-  const hoursEach = secs / 3600 + rates.fixedPrintHours;
+  const hoursEach =
+    ((secs / 3600) * rates.calibration.time + rates.fixedPrintHours) * rates.safetyMargin.time;
 
   const sorted = [...sizeMm].sort((a, b) => b - a);
   const fits = printers.filter((p) => {

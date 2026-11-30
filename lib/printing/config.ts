@@ -57,6 +57,16 @@ export const rates = {
   setupFee: 8,
   /** Never quote below this. */
   minimumOrder: 15,
+  /**
+   * Model correction, measured from ONE test part (model read 1.5x on weight and
+   * 1.73x on time vs Bambu Studio). Refine after slicing a few more parts.
+   */
+  calibration: { weight: 1 / 1.5, time: 1 / 1.73 },
+  /**
+   * Deliberate safety margin applied after calibration: covers failed prints,
+   * reprints, and setup surprises. 1.10 = quote 10% heavier/longer than the model.
+   */
+  safetyMargin: { weight: 1.1, time: 1.15 },
   /** Per-layer overhead in seconds (travel, layer change, cooling). */
   layerOverheadSec: 3,
   /** Warm-up, first-layer calibration, and cooldown, in hours. */
