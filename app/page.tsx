@@ -14,6 +14,7 @@ export default function Home() {
         <nav className="flex gap-8 text-sm text-zinc-400">
           <a href="#projects" className="hover:text-white transition">Projects</a>
           <a href="#about" className="hover:text-white transition">About</a>
+          <a href="/services/3d-printing" className="hover:text-white transition">3D Printing</a>
           <a href="#support" className="hover:text-white transition">Support</a>
         </nav>
       </header>
