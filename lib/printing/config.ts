@@ -103,7 +103,7 @@ export const schedule = {
   /** Print-hours of work already queued ahead of a new order. */
   queueHours: 80,
   /** Print-hours the farm can complete per day, by weekday (0 = Sunday ... 6 = Saturday). */
-  hoursPerWeekday: [0, 40, 40, 40, 40, 40, 40],
+  hoursPerWeekday: [40, 40, 40, 40, 40, 40, 0],
   /** Days we are closed, as YYYY-MM-DD (holidays, travel, school events). */
   blackoutDates: [] as string[],
   /** Working days for finishing, inspection, and handoff after printing completes. */
