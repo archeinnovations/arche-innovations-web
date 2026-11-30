@@ -24,6 +24,7 @@ export default function Quoter() {
   const [supports, setSupports] = useState<Supports>("none");
   const [qty, setQty] = useState(1);
   const [rush, setRush] = useState(false);
+  const [dragging, setDragging] = useState(false);
 
   async function onFile(file: File | undefined) {
     setError("");
@@ -88,9 +89,23 @@ export default function Quoter() {
   return (
     <div className="grid gap-8 lg:grid-cols-5">
       <div className="lg:col-span-3 space-y-6">
-        <label className="block rounded-2xl border-2 border-dashed border-zinc-700 hover:border-red-800 transition p-8 text-center cursor-pointer bg-zinc-900">
+        <label
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            onFile(e.dataTransfer.files?.[0]);
+          }}
+          className={`block rounded-2xl border-2 border-dashed hover:border-red-800 transition p-8 text-center cursor-pointer ${
+            dragging ? "border-red-800 bg-zinc-800" : "border-zinc-700 bg-zinc-900"
+          }`}
+        >
           <input type="file" accept=".stl" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
-          <div className="text-lg font-semibold">{fileName || "Choose an STL file"}</div>
+          <div className="text-lg font-semibold">{dragging ? "Drop it here" : fileName || "Drag an STL file here, or click to choose"}</div>
           <div className="text-sm text-zinc-500 mt-1">
             Analyzed in your browser. The file is not uploaded until you email your quote request.
           </div>
