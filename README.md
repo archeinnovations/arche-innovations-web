@@ -1,6 +1,6 @@
 # Archē Innovations website
 
-Source code for [Archē Innovations](https://www.archeinnovations.net/), a family innovation studio sharing practical projects and offering additive manufacturing and 3D scanning services.
+Source code for [Archē Innovations](https://www.archeinnovations.net/), a faith-rooted open innovation studio sharing practical projects and offering 3D printing and 3D scanning services.
 
 *Small beginnings. Real solutions.*
 
@@ -29,12 +29,10 @@ Use `npm start` to serve a successful production build locally.
 - `app/` — application routes and page components.
 - `lib/` — shared application logic and configuration.
 - `public/` — static media and assets.
-- `AGENTS.md` and `CLAUDE.md` — development guidance.
+- [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md) — development guidance.
 
 ## Contributions and deployment
 
-The website is hosted on Vercel. Submit changes on a separate branch for review before merging into `main`. Check the pull request's preview deployment and validation results where available.
-
-Preserve existing project URLs, especially `/projects/lattice-spheres`, which is referenced by printed QR codes. Retain project attribution and distinguish actual photographs and measured results from illustrations and estimates.
+The website is hosted on Vercel. Read [AGENTS.md](AGENTS.md) before contributing, including the conventions for protected URLs, AI-enhanced imagery, public information safety and review. Submit changes on a separate branch, check validation and preview deployment results, and leave merges to `main` to the founder.
 
 This repository is public. Do not commit credentials, private personal information or unpublished organizational strategy.
