@@ -85,6 +85,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Elijah's Bouncy Ball Project */}
+      <section className="px-8 pb-20 max-w-4xl mx-auto">
+        <div className="bg-zinc-900 rounded-2xl p-8 border border-zinc-800">
+          <div className="text-sm text-red-800 font-medium mb-2">Family Project</div>
+          <h3 className="text-2xl font-bold mb-4">Elijah&apos;s Bouncy Ball Project</h3>
+          <p className="text-zinc-400 mb-6">
+            A school marketplace request that grew into an airless ball manufacturing project: an open-lattice ball printed in flexible PEBA 90A with soluble supports on two printers, aiming at 100 units.
+          </p>
+          <div className="flex flex-wrap gap-3 mb-6">
+            {["3D Printing", "PEBA 90A", "Soluble Supports", "Batch Production"].map(tag => (
+              <span key={tag} className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">{tag}</span>
+            ))}
+          </div>
+          <div className="flex items-center justify-end mt-2">
+            <a href="/projects/lattice-spheres" className="text-sm text-red-800 hover:text-red-700 transition font-medium">
+              View Project →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* About */}
       <section id="about" className="px-8 py-20 bg-zinc-950">
         <div className="max-w-2xl mx-auto text-center">
