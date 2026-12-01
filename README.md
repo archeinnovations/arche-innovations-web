@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Archē Innovations website
 
-## Getting Started
+Source code for [Archē Innovations](https://www.archeinnovations.net/), a family innovation studio sharing practical projects and offering additive manufacturing and 3D scanning services.
 
-First, run the development server:
+*Small beginnings. Real solutions.*
+
+## Local development
+
+The site uses Next.js (App Router), React, TypeScript and Tailwind CSS. Dependencies are managed with npm and the committed lockfile.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the local site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+Use `npm start` to serve a successful production build locally.
 
-To learn more about Next.js, take a look at the following resources:
+## Repository structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/` — application routes and page components.
+- `lib/` — shared application logic and configuration.
+- `public/` — static media and assets.
+- `AGENTS.md` and `CLAUDE.md` — development guidance.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contributions and deployment
 
-## Deploy on Vercel
+The website is hosted on Vercel. Submit changes on a separate branch for review before merging into `main`. Check the pull request's preview deployment and validation results where available.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Preserve existing project URLs, especially `/projects/lattice-spheres`, which is referenced by printed QR codes. Retain project attribution and distinguish actual photographs and measured results from illustrations and estimates.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This repository is public. Do not commit credentials, private personal information or unpublished organizational strategy.
