@@ -4,13 +4,13 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 export const metadata: Metadata = {
-  title: "Airless Ball Manufacturing",
+  title: "Elijah's Bouncy Ball Project: Airless Ball Manufacturing",
   description:
-    "From a school marketplace request to repeatable batch production: printing airless lattice balls in PEBA 90A with soluble PVA supports on two Bambu Lab printers.",
+    "A family project that grew from a school marketplace request into repeatable batch production: printing airless lattice balls in PEBA 90A with soluble PVA supports on two Bambu Lab printers.",
   openGraph: {
-    title: "Airless Ball Manufacturing | Archē Innovations",
+    title: "Elijah's Bouncy Ball Project | Archē Innovations",
     description:
-      "From prototype to repeatable batch production. PEBA 90A lattice balls, soluble PVA supports, two printers.",
+      "Airless ball manufacturing: from prototype to repeatable batch production. PEBA 90A lattice balls, soluble PVA supports, two printers.",
     images: ["/airless-batch-production.webp"],
   },
 }
@@ -182,10 +182,13 @@ export default function AirlessBallManufacturing() {
       <section className="max-w-3xl mx-auto px-8 pt-12 pb-8">
         <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
           <div className="text-xs tracking-widest text-zinc-500 uppercase mb-4">
-            Archē Innovations / Project Showcase
+            Archē Innovations / Family Project
           </div>
-          <h1 className="text-4xl font-bold mb-4">Airless Ball Manufacturing</h1>
-          <p className="text-zinc-300 text-lg mb-8">
+          <h1 className="text-4xl font-bold mb-4">
+            Elijah&apos;s Bouncy Ball Project
+          </h1>
+          <p className="text-zinc-300 text-lg mb-1">Airless Ball Manufacturing</p>
+          <p className="text-zinc-400 mb-8">
             From prototype to repeatable batch production.
           </p>
 

@@ -20,7 +20,7 @@ Faith-rooted open innovation studio website built with Next.js, TypeScript, and 
 ## Current Pages
 - / (home) — app/page.tsx
 - /projects/ebo-mini-track — app/projects/ebo-mini-track/page.tsx
-- /projects/lattice-spheres — app/projects/lattice-spheres/page.tsx (Airless Ball Manufacturing case study; URL kept so the printed QR code keeps working; content from the Arche_Airless_Handoff zip)
+- /projects/lattice-spheres — app/projects/lattice-spheres/page.tsx (Elijah's Bouncy Ball Project, subtitle Airless Ball Manufacturing; URL kept so the printed QR code keeps working; content from the Arche_Airless_Handoff zip)
 - /services/3d-printing — app/services/3d-printing/page.tsx (STL quote tool; rates and printers in lib/printing/config.ts)
 - /services/3d-scanning — app/services/3d-scanning/page.tsx (scan and scan-to-CAD quote request, no published prices)
 
