@@ -20,12 +20,14 @@ Faith-rooted open innovation studio website built with Next.js, TypeScript, and 
 ## Current Pages
 - / (home) — app/page.tsx
 - /projects/ebo-mini-track — app/projects/ebo-mini-track/page.tsx
+- /projects/garage-door-sensor — app/projects/garage-door-sensor/page.tsx (bench-test writeup)
 - /services/3d-printing — app/services/3d-printing/page.tsx (STL quote tool; rates and printers in lib/printing/config.ts)
 - /services/3d-scanning — app/services/3d-scanning/page.tsx (scan and scan-to-CAD quote request, no published prices)
 
 ## Images in /public
 - ebo-mini-track-hero.png — project infographic
 - mochi.png — Shiba Inu puppy photo
+- garage-door-bench-test.jpg, garage-door-home-app.png — garage door sensor bench test
 
 ## Style Guidelines
 - Black backgrounds, crimson accents, zinc grays
