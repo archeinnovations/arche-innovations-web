@@ -64,6 +64,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Second Project */}
+      <section className="px-8 pb-20 max-w-4xl mx-auto">
+        <div className="bg-zinc-900 rounded-2xl p-8 border border-zinc-800">
+          <div className="text-sm text-red-800 font-medium mb-2">Smart Home</div>
+          <h3 className="text-2xl font-bold mb-4">Garage Door Sensor</h3>
+          <p className="text-zinc-400 mb-6">
+            A small ESP32 sensor with a time-of-flight distance sensor that reports whether the garage door is open, closed, or moving, shown right in Apple Home. Here is the bench-top test.
+          </p>
+          <div className="flex flex-wrap gap-3 mb-6">
+            {["ESP32", "Distance Sensing", "Apple Home", "Bench Test"].map(tag => (
+              <span key={tag} className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">{tag}</span>
+            ))}
+          </div>
+          <div className="flex items-center justify-end mt-2">
+            <a href="/projects/garage-door-sensor" className="text-sm text-red-800 hover:text-red-700 transition font-medium">
+              View Project →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* About */}
       <section id="about" className="px-8 py-20 bg-zinc-950">
         <div className="max-w-2xl mx-auto text-center">
