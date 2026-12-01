@@ -13,7 +13,7 @@ Faith-rooted open innovation studio website: Next.js (App Router), TypeScript, T
 
 - **Brand:** primary red (red-800 / #991b1b), black background, white and zinc text, rounded cards (`rounded-2xl`). Logo: ἀρχή with the χ in crimson. Tagline: "Small beginnings. Real solutions."
 - **Fonts:** body text is Arial/Helvetica (`app/globals.css`); Geist is loaded in `app/layout.tsx` via `next/font`.
-- **Canonical site URL:** `https://www.archeinnovations.net` (the apex domain currently has a certificate problem).
+- **Canonical site URL:** `https://www.archeinnovations.net`.
 - **Pages:** see `docs/ROUTES.md`. Service pricing and printers are in `lib/printing/config.ts`.
 - **Images in `/public`:**
   - `ebo-mini-track-hero.png` (project infographic), `mochi.png` (Shiba Inu puppy photo)
@@ -31,7 +31,7 @@ Faith-rooted open innovation studio website: Next.js (App Router), TypeScript, T
 - Short-lived branches from `main`, named `claude/<topic>` or `chatgpt/<topic>`. No `develop` branch.
 - Open a pull request using the template in `.github/`. State which assistant wrote it. Another assistant reviews the exact commit where practical; if new commits are pushed, the review must be repeated.
 - Assistants' commits may appear under the founder's GitHub account, so **provenance lives in the branch name and the PR body ("Assistant:" line)**, not in the author field.
-- **Do not add `Co-Authored-By` trailers or use another author identity in this repo.** The Vercel Hobby plan can block preview deployments for non-owner authors. Commits use `Arche Innovations <admin@archeinnovations.net>`.
+- **Project convention (conservative): don't add `Co-Authored-By` trailers or use another author identity in this repo.** Vercel's Hobby plan has been reported to block previews for non-owner authors; that has not been tested here, so we avoid the risk. Commits use `Arche Innovations <admin@archeinnovations.net>`. Revisit if it is tested.
 - Run `npm run lint` and `npm run build`, and say exactly what was and wasn't run. Check the Vercel preview. Don't claim validation that wasn't done.
 - Keep changes small and reversible. Look at what exists before adding anything.
 
@@ -45,4 +45,13 @@ Every public URL in `docs/ROUTES.md` must keep working. In particular `/projects
 - Public service pages mention only the family business: no employer or outside affiliation.
 
 ## Public-repo safety
-This repository is public. Never commit credentials or keys, private strategy or planning documents, personal information, employer information, or names or photos of children without the founder's explicit approval.
+This repository is public.
+
+**Never commit, even with founder approval:** credentials or keys, employer-confidential material, or private personal records (including consent forms and anything about participants' circumstances).
+
+**Not without the founder's explicit approval:** private strategy or planning documents.
+
+**Children:**
+- Names or photos of children other than the founder's own require the founder's approval **and** documented consent from the parent or legal guardian, with age-appropriate assent from the child where practical. The consent record is kept outside Git and is never committed.
+- Names and photos of the founder's own children are the founder's decision, with age-appropriate assent where practical.
+- When in doubt, leave names and identifying details out.

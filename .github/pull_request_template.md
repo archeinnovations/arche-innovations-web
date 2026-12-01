@@ -15,13 +15,15 @@ Files changed and why.
 Separate verified facts, assumptions, estimates and proposed decisions.
 
 ## Validation
-Mark each as passed, failed, pending or not applicable. Do not claim validation that was not done.
+Mark each as passed, failed, pending or N/A. For N/A, give the reason (for example, "markdown only, no code changed"). Do not claim validation that was not done.
 - Lint (`npm run lint`):
-- Build (`npm run build` or type check):
+- Production build (`npm run build`):
+- Type check (`npx tsc --noEmit`):
 - Vercel preview:
 - Protected routes in `docs/ROUTES.md` still work:
 - Mobile and desktop checked, accessibility:
-- Privacy and public safety (no credentials, private strategy, employer information, children's names or photos):
+- Public safety: no credentials, employer-confidential material or private personal records (never allowed); no private strategy without founder approval:
+- Children: no names or photos, or, for children other than the founder's own, documented guardian consent exists outside Git (and assent where practical):
 - AI-enhanced images carry the ✦ marker; no unconfirmed claims or permissions:
 
 ## Open questions
