@@ -27,7 +27,7 @@ Faith-rooted open innovation studio website built with Next.js, TypeScript, and 
 ## Images in /public
 - ebo-mini-track-hero.png — project infographic
 - mochi.png — Shiba Inu puppy photo
-- lattice-spheres-plate.jpg, lattice-spheres-closeup.jpg, lattice-spheres-poster.jpg, lattice-spheres-timelapse.mp4 — lattice spheres school project
+- lattice-spheres-plate.jpg, lattice-spheres-closeup.jpg, lattice-spheres-poster.jpg, lattice-spheres-timelapse.mp4, lattice-spheres-render-ball.webp, lattice-spheres-render-process.webp — lattice spheres school project (renderings are illustrations)
 
 ## Style Guidelines
 - Black backgrounds, crimson accents, zinc grays

@@ -95,6 +95,38 @@ export default function LatticeSpheres() {
         <div className="border-t border-zinc-800" />
       </div>
 
+      {/* Process */}
+      <section className="max-w-3xl mx-auto px-8 py-12">
+        <h2 className="text-2xl font-bold mb-6">How It&apos;s Made</h2>
+        <figure>
+          <Image
+            src="/lattice-spheres-render-process.webp"
+            alt="Rendering of the workflow: a lattice sphere is designed, given support material, printed, soaked in water, and finished"
+            width={1500}
+            height={768}
+            className="rounded-2xl w-full"
+          />
+          <figcaption className="text-sm text-zinc-500 mt-3">
+            Concept rendering of the workflow (an illustration, not a photo).
+          </figcaption>
+        </figure>
+
+        <ol className="mt-8 text-zinc-400 leading-relaxed space-y-3 list-decimal pl-5">
+          <li>Design the lattice sphere in CAD.</li>
+          <li>
+            Add support material underneath so the open shell can print without
+            sagging.
+          </li>
+          <li>Print it layer by layer on the Bambu Lab printer.</li>
+          <li>Soak the print in water to remove the supports.</li>
+          <li>Finish with a clean, open lattice sphere.</li>
+        </ol>
+      </section>
+
+      <div className="max-w-3xl mx-auto px-8">
+        <div className="border-t border-zinc-800" />
+      </div>
+
       {/* Timelapse */}
       <section className="max-w-3xl mx-auto px-8 py-12">
         <h2 className="text-2xl font-bold mb-6">Watch It Print</h2>
@@ -137,6 +169,28 @@ export default function LatticeSpheres() {
           <figcaption className="text-sm text-zinc-500 mt-3">
             One blue and one orange sphere. The honeycomb-style openings run
             all the way around, with a solid band where the print seam falls.
+          </figcaption>
+        </figure>
+      </section>
+
+      <div className="max-w-3xl mx-auto px-8">
+        <div className="border-t border-zinc-800" />
+      </div>
+
+      {/* Concept rendering */}
+      <section className="max-w-3xl mx-auto px-8 py-12">
+        <h2 className="text-2xl font-bold mb-6">The Concept</h2>
+        <figure>
+          <Image
+            src="/lattice-spheres-render-ball.webp"
+            alt="Rendering of a white lattice sphere with a solid seam band, sitting in front of a 3D printer"
+            width={1500}
+            height={750}
+            className="rounded-2xl w-full"
+          />
+          <figcaption className="text-sm text-zinc-500 mt-3">
+            Concept rendering of the finished sphere (an illustration, not a
+            photo).
           </figcaption>
         </figure>
       </section>
