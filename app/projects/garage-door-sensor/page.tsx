@@ -110,8 +110,8 @@ export default function GarageDoorSensor() {
             Bench test, not the final build
           </div>
           <p className="text-zinc-400 leading-relaxed">
-            This is a breadboard prototype used to prove the idea. The final
-            version will be wired and mounted differently.
+            This is a breadboard prototype used to prove the idea, and it
+            works. The final version is wired and mounted differently.
           </p>
         </div>
       </section>
@@ -144,6 +144,19 @@ export default function GarageDoorSensor() {
             </figcaption>
           </figure>
         </div>
+      </section>
+
+      <div className="max-w-3xl mx-auto px-8">
+        <div className="border-t border-zinc-800" />
+      </div>
+
+      {/* Next */}
+      <section className="max-w-3xl mx-auto px-8 py-12">
+        <h2 className="text-2xl font-bold mb-6">What&apos;s Next</h2>
+        <p className="text-zinc-400 leading-relaxed">
+          Next up is a custom enclosure for the components. A photo will be
+          added here when it is finished.
+        </p>
       </section>
 
       {/* Footer */}
