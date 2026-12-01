@@ -29,7 +29,7 @@ Faith-rooted open innovation studio website built with Next.js, TypeScript, and 
 - ebo-mini-track-hero.png — project infographic
 - mochi.png — Shiba Inu puppy photo
 - garage-door-bench-test.jpg, garage-door-home-app.png — garage door sensor bench test
-- airless-batch-production.webp, airless-finished-balls.webp — real project photos; airless-timelapse-{orange,blue}.mp4 (+ -poster.jpg) — silent timelapses; airless-concept-hero.webp, airless-concept-workflow.webp — AI-generated illustrations (must stay labeled as such)
+- airless-batch-production.webp, airless-finished-balls.webp — real project photos; airless-timelapse-{orange,blue}.mp4 (+ -poster.jpg) — silent timelapses; airless-concept-hero.webp, airless-concept-workflow.webp — AI-enhanced illustrations (must stay marked with the + badge and the "+ Enhanced with AI" note at the bottom of the page)
 
 ## Style Guidelines
 - Black backgrounds, crimson accents, zinc grays
