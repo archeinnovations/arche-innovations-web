@@ -640,12 +640,14 @@ export default function AirlessBallManufacturing() {
             Innovations is a family business, and projects like this help our
             kids grow as future innovators and engineers.
           </p>
-          <p className="text-xs text-zinc-500 mt-4 leading-relaxed">
-            ✦ Enhanced with AI. Images marked ✦ are illustrations, not photos
-            of actual equipment or parts.
-          </p>
         </div>
       </section>
+
+      {/* AI note */}
+      <p className="max-w-3xl mx-auto px-8 pb-8 text-xs text-zinc-500 text-center leading-relaxed">
+        ✦ Enhanced with AI. Images marked ✦ are illustrations, not photos of
+        actual equipment or parts.
+      </p>
 
       {/* Footer */}
       <footer className="px-8 py-8 border-t border-zinc-800 text-center text-zinc-600 text-sm">
