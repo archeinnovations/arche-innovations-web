@@ -51,14 +51,17 @@ export default function LatticeSpheres() {
 
         <p className="text-zinc-400 text-lg mb-8">
           Elijah&apos;s school project: a batch of 3D-printed spheres with an
-          open lattice shell, printed on our Bambu Lab printer in the Archē
-          studio. Here are the photos and a timelapse of the print.
+          open lattice shell, printed in PEBA 90A filament on our Bambu Lab printer
+          in the Archē studio. PEBA 90A is a flexible, rubber-like material.
+          Here are the photos and a timelapse of the print.
         </p>
 
         <div className="flex flex-wrap gap-3">
           {[
             "3D Printing",
             "Bambu Lab",
+            "PEBA 90A",
+            "PVA Supports",
             "Lattice Structure",
             "School Project",
             "Family Build",
@@ -117,7 +120,7 @@ export default function LatticeSpheres() {
             Add PVA support material underneath so the open shell can print
             without sagging. PVA is a water-soluble plastic.
           </li>
-          <li>Print it layer by layer on the Bambu Lab printer.</li>
+          <li>Print it layer by layer in PEBA 90A on the Bambu Lab printer.</li>
           <li>Soak the print in water to dissolve the PVA supports.</li>
           <li>Finish with a clean, open lattice sphere.</li>
         </ol>

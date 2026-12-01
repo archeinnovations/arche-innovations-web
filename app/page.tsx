@@ -73,7 +73,7 @@ export default function Home() {
             Elijah&apos;s school project: a batch of 3D-printed spheres with an open lattice shell, printed in the Archē studio. Photos and a print timelapse.
           </p>
           <div className="flex flex-wrap gap-3 mb-6">
-            {["3D Printing", "Lattice", "School Project", "Family Build"].map(tag => (
+            {["3D Printing", "PEBA 90A", "Lattice", "School Project"].map(tag => (
               <span key={tag} className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">{tag}</span>
             ))}
           </div>
