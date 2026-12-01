@@ -114,11 +114,11 @@ export default function LatticeSpheres() {
         <ol className="mt-8 text-zinc-400 leading-relaxed space-y-3 list-decimal pl-5">
           <li>Design the lattice sphere in CAD.</li>
           <li>
-            Add support material underneath so the open shell can print without
-            sagging.
+            Add PVA support material underneath so the open shell can print
+            without sagging. PVA is a water-soluble plastic.
           </li>
           <li>Print it layer by layer on the Bambu Lab printer.</li>
-          <li>Soak the print in water to remove the supports.</li>
+          <li>Soak the print in water to dissolve the PVA supports.</li>
           <li>Finish with a clean, open lattice sphere.</li>
         </ol>
       </section>
