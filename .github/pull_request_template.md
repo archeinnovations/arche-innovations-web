@@ -23,7 +23,7 @@ Mark each as passed, failed, pending or N/A. For N/A, give the reason (for examp
 - Protected routes in `docs/ROUTES.md` still work:
 - Mobile and desktop checked, accessibility:
 - Public safety: no credentials, employer-confidential material or private personal records (never allowed); no private strategy without founder approval:
-- Children: no names or photos, or, for children other than the founder's own, documented guardian consent exists outside Git (and assent where practical):
+- Children: no names or photos, or founder approval is recorded. For children other than the founder's own, documented parent or guardian consent also exists outside Git (with assent where practical). For the founder's own children, founder approval (with assent where practical):
 - AI-enhanced images carry the ✦ marker; no unconfirmed claims or permissions:
 
 ## Open questions
