@@ -278,18 +278,20 @@ export default function AirlessBallManufacturing() {
           ))}
         </div>
 
-        <figure className="mt-8">
+        <figure className="mt-8 relative">
           <Image
             src="/airless-concept-hero.webp"
-            alt="AI-generated illustration of a white lattice ball with a solid seam band in front of a 3D printer"
+            alt="Illustration of a white lattice ball with a solid seam band in front of a 3D printer (enhanced with AI, see note at bottom of page)"
             width={1500}
             height={750}
             className="rounded-2xl w-full"
           />
-          <figcaption className="text-sm text-zinc-500 mt-3">
-            AI-generated concept illustration, not a photo of actual equipment
-            or parts.
-          </figcaption>
+          <span
+            className="absolute bottom-3 right-3 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-6 text-center"
+            aria-hidden="true"
+          >
+            ✦
+          </span>
         </figure>
 
         <p className="text-sm text-zinc-500 mt-6 leading-relaxed">
@@ -357,18 +359,20 @@ export default function AirlessBallManufacturing() {
           <li>Finish with a clean, open lattice ball.</li>
         </ol>
 
-        <figure className="mt-8">
+        <figure className="mt-8 relative">
           <Image
             src="/airless-concept-workflow.webp"
-            alt="AI-generated illustration of the workflow: a lattice model, support structure, printing, dissolving supports in water, and a finished orange ball"
+            alt="Illustration of the workflow: a lattice model, support structure, printing, dissolving supports in water, and a finished orange ball (enhanced with AI, see note at bottom of page)"
             width={1500}
             height={768}
             className="rounded-2xl w-full"
           />
-          <figcaption className="text-sm text-zinc-500 mt-3">
-            AI-generated concept illustration of the workflow, not a photo of
-            actual equipment or parts.
-          </figcaption>
+          <span
+            className="absolute bottom-3 right-3 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-6 text-center"
+            aria-hidden="true"
+          >
+            ✦
+          </span>
         </figure>
       </section>
 
@@ -635,6 +639,10 @@ export default function AirlessBallManufacturing() {
             This one began as Elijah&apos;s school marketplace project. Archē
             Innovations is a family business, and projects like this help our
             kids grow as future innovators and engineers.
+          </p>
+          <p className="text-sm text-zinc-500 mt-4 leading-relaxed">
+            ✦ Enhanced with AI. Images marked ✦ are illustrations, not photos
+            of actual equipment or parts.
           </p>
         </div>
       </section>
