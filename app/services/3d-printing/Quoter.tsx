@@ -1,14 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { materials, rates } from "@/lib/printing/config";
+import { materials, rates, type Schedule } from "@/lib/printing/config";
+import { earliestReady, formatDate, isSelectable, needByLabel, parseKey } from "@/lib/printing/capacity";
+import DatePicker from "../_components/DatePicker";
 import { analyzeStl, type MeshMetrics } from "@/lib/printing/stl";
 import { estimate, type MaterialMode, type Supports } from "@/lib/printing/estimate";
 
 const usd = (n: number) => (n < 0 ? "-" : "") + "$" + Math.abs(n).toFixed(2);
 const field = "w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-white focus:border-red-800 focus:outline-none";
 
-export default function Quoter() {
+export default function Quoter({ schedule }: { schedule: Schedule }) {
   const [mesh, setMesh] = useState<MeshMetrics | null>(null);
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
@@ -25,6 +27,7 @@ export default function Quoter() {
   const [qty, setQty] = useState(1);
   const [rush, setRush] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [needBy, setNeedBy] = useState("asap");
 
   async function onFile(file: File | undefined) {
     setError("");
@@ -66,6 +69,10 @@ export default function Quoter() {
     [mesh, unit, scale, mode, materialId, customCost, infill, walls, layer, supports, qty, rush],
   );
 
+  const earliest = est ? earliestReady(schedule, est.hoursEach * qty, rush) : null;
+  const chosen = earliest && needBy !== "asap" && isSelectable(schedule, parseKey(needBy), earliest) ? needBy : "asap";
+  const chosenLabel = chosen === "asap" ? "As soon as possible" : needByLabel(schedule, parseKey(chosen));
+
   const stock = materials.filter((m) => m.inStock);
   const mat = materials.find((m) => m.id === materialId);
 
@@ -77,10 +84,10 @@ export default function Quoter() {
           `Material: ${mode === "stock" ? mat?.name : mode === "custom" ? `Custom: ${customName || "(describe)"} (base ${mat?.name})` : `Customer supplied (${mat?.name})`}`,
           `Infill ${infill}%, ${walls} walls, ${layer} mm layers, supports: ${supports}`,
           `Quantity: ${qty}${rush ? ", rush" : ""}`,
+          `Needed by: ${chosenLabel}${earliest ? ` (earliest ready date shown: ${formatDate(earliest)})` : ""}`,
           `Estimate: ${usd(est.total)} (${usd(est.perPart)} each)`,
           "",
           "Name:",
-          "Needed by:",
           "Notes:",
         ].join("\n"),
       )}`
@@ -247,6 +254,16 @@ export default function Quoter() {
                 </p>
               )}
               {est.customNote && <p className="text-xs text-zinc-500">Custom material: price confirmed before printing.</p>}
+              {earliest && (
+                <div className="border-t border-zinc-800 pt-3 space-y-2">
+                  <div className="text-sm text-zinc-400">
+                    Earliest ready date: <span className="text-white">{formatDate(earliest)}</span>
+                  </div>
+                  <div className="text-sm text-zinc-400">When do you need it?</div>
+                  <DatePicker schedule={schedule} earliest={earliest} value={chosen} onChange={setNeedBy} />
+                  <p className="text-xs text-zinc-500">Our queue sets the earliest date. We confirm the final date in our reply.</p>
+                </div>
+              )}
               <a href={mailto} className="block text-center bg-red-800 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition">
                 Request this quote by email
               </a>

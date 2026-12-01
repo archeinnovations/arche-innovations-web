@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Quoter from "./Quoter";
 import { materials, printers } from "@/lib/printing/config";
+import { getCapacity } from "@/lib/printing/capacity";
+
+// Re-read the schedule at most every 5 minutes once it comes from a live source.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "3D Printing Services",
@@ -9,7 +13,8 @@ export const metadata: Metadata = {
     "Upload an STL and get an instant estimate. Bambu Lab FDM printing in PLA, PETG, ABS, flexible TPU, and carbon-fiber materials, plus custom materials on request.",
 };
 
-export default function Page() {
+export default async function Page() {
+  const schedule = await getCapacity();
   return (
     <main className="min-h-screen bg-black text-white">
       <header className="flex items-center justify-between px-8 py-6 border-b border-zinc-800">
@@ -37,7 +42,7 @@ export default function Page() {
       </section>
 
       <section className="px-8 pb-16 max-w-5xl mx-auto">
-        <Quoter />
+        <Quoter schedule={schedule} />
       </section>
 
       <section className="px-8 py-14 bg-zinc-950">
