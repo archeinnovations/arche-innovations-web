@@ -640,7 +640,7 @@ export default function AirlessBallManufacturing() {
             Innovations is a family business, and projects like this help our
             kids grow as future innovators and engineers.
           </p>
-          <p className="text-sm text-zinc-500 mt-4 leading-relaxed">
+          <p className="text-xs text-zinc-500 mt-4 leading-relaxed">
             ✦ Enhanced with AI. Images marked ✦ are illustrations, not photos
             of actual equipment or parts.
           </p>
