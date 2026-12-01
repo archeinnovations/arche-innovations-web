@@ -20,14 +20,14 @@ Faith-rooted open innovation studio website built with Next.js, TypeScript, and 
 ## Current Pages
 - / (home) — app/page.tsx
 - /projects/ebo-mini-track — app/projects/ebo-mini-track/page.tsx
-- /projects/lattice-spheres — app/projects/lattice-spheres/page.tsx (school project; photos and print timelapse; QR code points here)
+- /projects/lattice-spheres — app/projects/lattice-spheres/page.tsx (Airless Ball Manufacturing case study; URL kept so the printed QR code keeps working; content from the Arche_Airless_Handoff zip)
 - /services/3d-printing — app/services/3d-printing/page.tsx (STL quote tool; rates and printers in lib/printing/config.ts)
 - /services/3d-scanning — app/services/3d-scanning/page.tsx (scan and scan-to-CAD quote request, no published prices)
 
 ## Images in /public
 - ebo-mini-track-hero.png — project infographic
 - mochi.png — Shiba Inu puppy photo
-- lattice-spheres-plate.jpg, lattice-spheres-closeup.jpg, lattice-spheres-poster.jpg, lattice-spheres-timelapse.mp4, lattice-spheres-render-ball.webp, lattice-spheres-render-process.webp — lattice spheres school project (renderings are illustrations)
+- airless-batch-production.webp, airless-finished-balls.webp — real project photos; airless-timelapse-{orange,blue}.mp4 (+ -poster.jpg) — silent timelapses; airless-concept-hero.webp, airless-concept-workflow.webp — AI-generated illustrations (must stay labeled as such)
 
 ## Style Guidelines
 - Black backgrounds, crimson accents, zinc grays

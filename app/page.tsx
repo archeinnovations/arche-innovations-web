@@ -64,16 +64,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Lattice Spheres */}
+      {/* Airless Ball Manufacturing */}
       <section className="px-8 pb-20 max-w-4xl mx-auto">
         <div className="bg-zinc-900 rounded-2xl p-8 border border-zinc-800">
-          <div className="text-sm text-red-800 font-medium mb-2">School Project</div>
-          <h3 className="text-2xl font-bold mb-4">Lattice Spheres</h3>
+          <div className="text-sm text-red-800 font-medium mb-2">Manufacturing</div>
+          <h3 className="text-2xl font-bold mb-4">Airless Ball Manufacturing</h3>
           <p className="text-zinc-400 mb-6">
-            Elijah&apos;s school project: a batch of 3D-printed spheres with an open lattice shell, printed in the Archē studio. Photos and a print timelapse.
+            A school marketplace request that grew into a small-batch manufacturing project: an open-lattice ball printed in flexible PEBA 90A with soluble supports on two printers, aiming at 100 units.
           </p>
           <div className="flex flex-wrap gap-3 mb-6">
-            {["3D Printing", "PEBA 90A", "Lattice", "School Project"].map(tag => (
+            {["3D Printing", "PEBA 90A", "Soluble Supports", "Batch Production"].map(tag => (
               <span key={tag} className="text-xs bg-zinc-800 text-zinc-300 px-3 py-1 rounded-full">{tag}</span>
             ))}
           </div>
