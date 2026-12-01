@@ -290,7 +290,7 @@ export default function AirlessBallManufacturing() {
             className="absolute bottom-3 right-3 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-6 text-center"
             aria-hidden="true"
           >
-            +
+            ✦
           </span>
         </figure>
 
@@ -371,7 +371,7 @@ export default function AirlessBallManufacturing() {
             className="absolute bottom-3 right-3 w-6 h-6 rounded-full bg-black/60 text-white text-sm leading-6 text-center"
             aria-hidden="true"
           >
-            +
+            ✦
           </span>
         </figure>
       </section>
@@ -641,7 +641,7 @@ export default function AirlessBallManufacturing() {
             kids grow as future innovators and engineers.
           </p>
           <p className="text-sm text-zinc-500 mt-4 leading-relaxed">
-            + Enhanced with AI. Images marked + are illustrations, not photos
+            ✦ Enhanced with AI. Images marked ✦ are illustrations, not photos
             of actual equipment or parts.
           </p>
         </div>
