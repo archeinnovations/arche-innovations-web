@@ -20,12 +20,14 @@ Faith-rooted open innovation studio website built with Next.js, TypeScript, and 
 ## Current Pages
 - / (home) — app/page.tsx
 - /projects/ebo-mini-track — app/projects/ebo-mini-track/page.tsx
+- /projects/lattice-spheres — app/projects/lattice-spheres/page.tsx (school project; photos and print timelapse; QR code points here)
 - /services/3d-printing — app/services/3d-printing/page.tsx (STL quote tool; rates and printers in lib/printing/config.ts)
 - /services/3d-scanning — app/services/3d-scanning/page.tsx (scan and scan-to-CAD quote request, no published prices)
 
 ## Images in /public
 - ebo-mini-track-hero.png — project infographic
 - mochi.png — Shiba Inu puppy photo
+- lattice-spheres-plate.jpg, lattice-spheres-closeup.jpg, lattice-spheres-poster.jpg, lattice-spheres-timelapse.mp4 — lattice spheres school project
 
 ## Style Guidelines
 - Black backgrounds, crimson accents, zinc grays
