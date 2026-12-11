@@ -2,12 +2,12 @@
 
 import { useState, useSyncExternalStore } from "react"
 
-type Kind = "s" | "l"
-type Sale = { k: Kind; p: number; at: number }
-type State = { sales: Sale[]; price: Record<Kind, number>; goal: number }
+type Sale = { p: number; at: number }
+type State = { sales: Sale[]; price: number; goal: number; stock: number }
 
-const KEY = "arche-marketplace-sales-v1"
-const DEFAULT: State = { sales: [], price: { s: 2, l: 5 }, goal: 150 }
+// v2: one ball size at one price. A new key so old two-size test data doesn't carry over.
+const KEY = "arche-marketplace-sales-v2"
+const DEFAULT: State = { sales: [], price: 10, goal: 150, stock: 0 }
 
 // Small localStorage-backed store. Sales stay on the device that recorded them.
 let cache: State | null = null
@@ -18,7 +18,7 @@ function read(): State {
   try {
     const raw = window.localStorage.getItem(KEY)
     const d = raw ? JSON.parse(raw) : null
-    cache = d && Array.isArray(d.sales) ? { ...DEFAULT, ...d, price: { ...DEFAULT.price, ...d.price } } : DEFAULT
+    cache = d && Array.isArray(d.sales) ? { ...DEFAULT, ...d } : DEFAULT
   } catch {
     cache = DEFAULT
   }
@@ -40,39 +40,34 @@ function subscribe(l: () => void) {
   return () => listeners.delete(l)
 }
 
-function addSale(k: Kind) {
+function addSale() {
   const s = read()
-  write({ ...s, sales: [...s.sales, { k, p: s.price[k], at: Date.now() }] })
+  write({ ...s, sales: [...s.sales, { p: s.price, at: Date.now() }] })
 }
-
-const label: Record<Kind, string> = { s: "Small", l: "Large" }
 
 function timeOf(ms: number) {
   return new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
 }
 
 function summary(s: State) {
-  const small = s.sales.filter((x) => x.k === "s").length
-  const large = s.sales.length - small
   const total = s.sales.reduce((a, x) => a + x.p, 0)
   const date = new Date().toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" })
   const lines = [
     `Elijah's Marketplace sales: ${date}`,
     "",
-    `Small balls: ${small} × ${s.price.s} MP`,
-    `Large balls: ${large} × ${s.price.l} MP`,
-    `Total sold: ${s.sales.length} balls`,
+    `Bounce balls sold: ${s.sales.length} × ${s.price} MP`,
+    ...(s.stock > 0 ? [`Left over: ${Math.max(0, s.stock - s.sales.length)} of ${s.stock}`] : []),
     `Total earned: ${total} MP (goal ${s.goal} MP${total >= s.goal ? ", reached!" : `, ${s.goal - total} MP to go`})`,
     "",
     "Sales log:",
-    ...s.sales.map((x, i) => `#${i + 1}  ${timeOf(x.at)}  ${label[x.k]}  ${x.p} MP`),
+    ...s.sales.map((x, i) => `#${i + 1}  ${timeOf(x.at)}  ${x.p} MP`),
   ]
   return lines.join("\n")
 }
 
 function csv(s: State) {
-  const rows = s.sales.map((x, i) => [i + 1, new Date(x.at).toLocaleDateString(), timeOf(x.at), label[x.k], x.p].join(","))
-  return ["Sale,Date,Time,Size,MP", ...rows].join("\n")
+  const rows = s.sales.map((x, i) => [i + 1, new Date(x.at).toLocaleDateString(), timeOf(x.at), x.p].join(","))
+  return ["Sale,Date,Time,MP", ...rows].join("\n")
 }
 
 function whole(v: string, min: number) {
@@ -84,17 +79,22 @@ export default function SalesCounter() {
   const st = useSyncExternalStore(subscribe, read, () => DEFAULT)
   const [confirming, setConfirming] = useState(false)
   const [settings, setSettings] = useState(false)
+  const [note, setNote] = useState("")
 
-  const count = (k: Kind) => st.sales.filter((x) => x.k === k).length
+  const sold = st.sales.length
   const total = st.sales.reduce((a, x) => a + x.p, 0)
   const left = st.goal - total
   const pct = Math.min(100, (total / st.goal) * 100)
+  const onHand = st.stock > 0 ? Math.max(0, st.stock - sold) : null
 
-  const undo = () => write({ ...st, sales: st.sales.slice(0, -1) })
-  const [note, setNote] = useState("")
   const flash = (t: string) => {
     setNote(t)
     window.setTimeout(() => setNote(""), 2500)
+  }
+  const undo = () => write({ ...st, sales: st.sales.slice(0, -1) })
+  const clear = () => {
+    write({ ...st, sales: [] })
+    setConfirming(false)
   }
   const share = async () => {
     const text = summary(read())
@@ -127,26 +127,8 @@ export default function SalesCounter() {
   }
   const mailto = `mailto:?subject=${encodeURIComponent("Elijah's Marketplace sales")}&body=${encodeURIComponent(summary(st))}`
 
-  const clear = () => {
-    write({ ...st, sales: [] })
-    setConfirming(false)
-  }
-
-  const pad = (k: Kind, color: string) => (
-    <button
-      type="button"
-      onClick={() => addSale(k)}
-      aria-label={`Add one ${label[k].toLowerCase()} ball sale`}
-      className={`${color} min-h-48 sm:min-h-56 rounded-2xl flex flex-col items-center justify-center gap-1 text-white shadow-[0_6px_0_rgba(0,0,0,0.5)] active:translate-y-1 active:shadow-[0_2px_0_rgba(0,0,0,0.5)] transition focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white`}
-    >
-      <span className="text-2xl font-semibold">{label[k]}</span>
-      <span className="text-7xl sm:text-8xl font-bold leading-none tabular-nums">{count(k)}</span>
-      <span className="text-base opacity-90">Tap to add · {st.price[k]} MP</span>
-    </button>
-  )
-
-  const field = (id: string, text: string, value: number, min: number, set: (n: number) => void) => (
-    <label htmlFor={id} className="grid gap-1 text-sm font-semibold text-zinc-300">
+  const field = (id: string, text: string, value: number, min: number, set: (n: number) => void, hint?: string) => (
+    <label htmlFor={id} className="min-w-0 grid gap-1 text-sm font-semibold text-zinc-300">
       {text}
       <input
         id={id}
@@ -154,12 +136,13 @@ export default function SalesCounter() {
         inputMode="numeric"
         min={min}
         step={1}
-        defaultValue={value}
+        defaultValue={value || ""}
+        placeholder={hint}
         onChange={(e) => {
-          const n = whole(e.target.value, min)
+          const n = whole(e.target.value === "" ? String(min) : e.target.value, min)
           if (n !== null) set(n)
         }}
-        className="min-h-12 rounded-xl border border-zinc-700 bg-black px-3 text-base text-white"
+        className="w-full min-w-0 min-h-12 rounded-xl border border-zinc-700 bg-black px-3 text-base text-white"
       />
     </label>
   )
@@ -174,7 +157,8 @@ export default function SalesCounter() {
         <div className="text-right">
           <div className="text-5xl sm:text-6xl font-bold leading-none tabular-nums">{total} MP</div>
           <div className="text-sm text-zinc-400">
-            {st.sales.length} {st.sales.length === 1 ? "ball" : "balls"} sold
+            {sold} {sold === 1 ? "ball" : "balls"} sold
+            {onHand !== null && ` · ${onHand} left`}
           </div>
         </div>
       </div>
@@ -191,17 +175,25 @@ export default function SalesCounter() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        {pad("s", "bg-red-800")}
-        {pad("l", "bg-zinc-700")}
-      </div>
+      <button
+        type="button"
+        onClick={addSale}
+        aria-label="Add one bounce ball sale"
+        className="bg-red-800 min-h-64 sm:min-h-72 rounded-2xl flex flex-col items-center justify-center gap-1 text-white shadow-[0_6px_0_rgba(0,0,0,0.5)] active:translate-y-1 active:shadow-[0_2px_0_rgba(0,0,0,0.5)] transition focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white"
+      >
+        <span className="text-2xl font-semibold">Bounce ball sold</span>
+        <span className="text-8xl sm:text-9xl font-bold leading-none tabular-nums">{sold}</span>
+        <span className="text-lg opacity-90">Tap to add · {st.price} MP</span>
+      </button>
+
+      {onHand === 0 && <p className="text-center font-semibold text-green-400">Sold out!</p>}
 
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={undo} disabled={!st.sales.length} className="flex-1 min-h-12 px-5 rounded-xl bg-zinc-900 border border-zinc-800 font-semibold disabled:opacity-40">
+        <button type="button" onClick={undo} disabled={!sold} className="flex-1 min-h-12 px-5 rounded-xl bg-zinc-900 border border-zinc-800 font-semibold disabled:opacity-40">
           Undo last sale
         </button>
         <button type="button" onClick={() => setSettings((v) => !v)} aria-expanded={settings} className="min-h-12 px-5 rounded-xl bg-zinc-900 border border-zinc-800 font-semibold">
-          Prices and goal
+          Price and goal
         </button>
         <button type="button" onClick={() => setConfirming(true)} className="min-h-12 px-5 rounded-xl bg-zinc-900 border border-zinc-800 font-semibold">
           Start over
@@ -218,43 +210,39 @@ export default function SalesCounter() {
 
       {settings && (
         <div className="grid sm:grid-cols-3 gap-3 bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
-          {field("price-s", "Small price (MP)", st.price.s, 0, (n) => write({ ...read(), price: { ...read().price, s: n } }))}
-          {field("price-l", "Large price (MP)", st.price.l, 0, (n) => write({ ...read(), price: { ...read().price, l: n } }))}
+          {field("price", "Price per ball (MP)", st.price, 0, (n) => write({ ...read(), price: n }))}
           {field("goal", "Sales goal (MP)", st.goal, 1, (n) => write({ ...read(), goal: n }))}
+          {field("stock", "Balls brought (optional)", st.stock, 0, (n) => write({ ...read(), stock: n }), "Leave blank to skip")}
         </div>
       )}
 
       <section className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 grid gap-3">
         <h2 className="text-lg font-semibold">Send results</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <button type="button" onClick={share} disabled={!st.sales.length} className="min-h-12 px-4 rounded-xl bg-red-800 font-semibold disabled:opacity-40">Share</button>
-          <a href={st.sales.length ? mailto : undefined} aria-disabled={!st.sales.length} className={`min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold flex items-center justify-center ${st.sales.length ? "" : "opacity-40 pointer-events-none"}`}>Email</a>
-          <button type="button" onClick={copy} disabled={!st.sales.length} className="min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold disabled:opacity-40">Copy summary</button>
-          <button type="button" onClick={download} disabled={!st.sales.length} className="min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold disabled:opacity-40">Download CSV</button>
+          <button type="button" onClick={share} disabled={!sold} className="min-h-12 px-4 rounded-xl bg-red-800 font-semibold disabled:opacity-40">Share</button>
+          <a href={sold ? mailto : undefined} aria-disabled={!sold} className={`min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold flex items-center justify-center ${sold ? "" : "opacity-40 pointer-events-none"}`}>Email</a>
+          <button type="button" onClick={copy} disabled={!sold} className="min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold disabled:opacity-40">Copy summary</button>
+          <button type="button" onClick={download} disabled={!sold} className="min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold disabled:opacity-40">Download CSV</button>
         </div>
         <p className="text-sm text-zinc-400" role="status" aria-live="polite">{note || "Share opens the iPad share sheet (Messages, Mail, Notes). Email opens a new message with the totals and sales log filled in."}</p>
       </section>
 
       <section>
         <h2 className="text-lg font-semibold mb-2">Sales log</h2>
-        {st.sales.length ? (
+        {sold ? (
           <ol className="grid gap-2 max-h-80 overflow-auto">
             {st.sales
               .map((x, i) => ({ ...x, n: i + 1 }))
               .reverse()
               .map((x) => (
                 <li key={x.at + "-" + x.n} className="flex justify-between gap-3 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-3">
-                  <b className="font-semibold">
-                    #{x.n} {label[x.k]} · {x.p} MP
-                  </b>
-                  <span className="text-zinc-400">
-                    {timeOf(x.at)}
-                  </span>
+                  <b className="font-semibold">#{x.n} · {x.p} MP</b>
+                  <span className="text-zinc-400">{timeOf(x.at)}</span>
                 </li>
               ))}
           </ol>
         ) : (
-          <p className="text-zinc-400">No sales yet. Tap Small or Large for each ball sold.</p>
+          <p className="text-zinc-400">No sales yet. Tap the big button for each ball sold.</p>
         )}
       </section>
 
