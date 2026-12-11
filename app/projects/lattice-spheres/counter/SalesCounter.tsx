@@ -7,7 +7,8 @@ type State = { sales: Sale[]; price: number; goal: number; stock: number }
 
 // v2: one ball size at one price. A new key so old two-size test data doesn't carry over.
 const KEY = "arche-marketplace-sales-v2"
-const DEFAULT: State = { sales: [], price: 10, goal: 150, stock: 0 }
+const DEFAULT: State = { sales: [], price: 16, goal: 150, stock: 0 }
+const PRESETS = [8, 10, 16]
 
 // Small localStorage-backed store. Sales stay on the device that recorded them.
 let cache: State | null = null
@@ -55,7 +56,10 @@ function summary(s: State) {
   const lines = [
     `Elijah's Marketplace sales: ${date}`,
     "",
-    `Bounce balls sold: ${s.sales.length} × ${s.price} MP`,
+    `Bounce balls sold: ${s.sales.length}`,
+    ...[...new Set(s.sales.map((x) => x.p))]
+      .sort((a, b) => b - a)
+      .map((p) => `  ${s.sales.filter((x) => x.p === p).length} × ${p} MP`),
     ...(s.stock > 0 ? [`Left over: ${Math.max(0, s.stock - s.sales.length)} of ${s.stock}`] : []),
     `Total earned: ${total} MP (goal ${s.goal} MP${total >= s.goal ? ", reached!" : `, ${s.goal - total} MP to go`})`,
     "",
@@ -185,6 +189,25 @@ export default function SalesCounter() {
         <span className="text-8xl sm:text-9xl font-bold leading-none tabular-nums">{sold}</span>
         <span className="text-lg opacity-90">Tap to add · {st.price} MP</span>
       </button>
+
+      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 grid gap-2">
+        <span id="price-label" className="font-semibold">Price per ball</span>
+        <div role="radiogroup" aria-labelledby="price-label" className="grid grid-cols-3 gap-3">
+          {PRESETS.map((p) => (
+            <button
+              key={p}
+              type="button"
+              role="radio"
+              aria-checked={st.price === p}
+              onClick={() => write({ ...read(), price: p })}
+              className={`min-h-14 rounded-xl text-xl font-bold border transition ${st.price === p ? "bg-white text-black border-white" : "bg-black text-white border-zinc-700"}`}
+            >
+              {p} MP
+            </button>
+          ))}
+        </div>
+        {!PRESETS.includes(st.price) && <p className="text-sm text-zinc-400">Custom price: {st.price} MP (set under Price and goal)</p>}
+      </div>
 
       {onHand === 0 && <p className="text-center font-semibold text-green-400">Sold out!</p>}
 
