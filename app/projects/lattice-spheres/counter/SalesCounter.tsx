@@ -47,6 +47,34 @@ function addSale(k: Kind) {
 
 const label: Record<Kind, string> = { s: "Small", l: "Large" }
 
+function timeOf(ms: number) {
+  return new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+}
+
+function summary(s: State) {
+  const small = s.sales.filter((x) => x.k === "s").length
+  const large = s.sales.length - small
+  const total = s.sales.reduce((a, x) => a + x.p, 0)
+  const date = new Date().toLocaleDateString([], { weekday: "long", month: "long", day: "numeric", year: "numeric" })
+  const lines = [
+    `Elijah's Marketplace sales: ${date}`,
+    "",
+    `Small balls: ${small} × ${s.price.s} MP`,
+    `Large balls: ${large} × ${s.price.l} MP`,
+    `Total sold: ${s.sales.length} balls`,
+    `Total earned: ${total} MP (goal ${s.goal} MP${total >= s.goal ? ", reached!" : `, ${s.goal - total} MP to go`})`,
+    "",
+    "Sales log:",
+    ...s.sales.map((x, i) => `#${i + 1}  ${timeOf(x.at)}  ${label[x.k]}  ${x.p} MP`),
+  ]
+  return lines.join("\n")
+}
+
+function csv(s: State) {
+  const rows = s.sales.map((x, i) => [i + 1, new Date(x.at).toLocaleDateString(), timeOf(x.at), label[x.k], x.p].join(","))
+  return ["Sale,Date,Time,Size,MP", ...rows].join("\n")
+}
+
 function whole(v: string, min: number) {
   const n = Math.round(Number(v))
   return Number.isFinite(n) && n >= min ? n : null
@@ -63,6 +91,42 @@ export default function SalesCounter() {
   const pct = Math.min(100, (total / st.goal) * 100)
 
   const undo = () => write({ ...st, sales: st.sales.slice(0, -1) })
+  const [note, setNote] = useState("")
+  const flash = (t: string) => {
+    setNote(t)
+    window.setTimeout(() => setNote(""), 2500)
+  }
+  const share = async () => {
+    const text = summary(read())
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Marketplace sales", text })
+        return
+      }
+      await navigator.clipboard.writeText(text)
+      flash("Summary copied. Paste it into a message or email.")
+    } catch {
+      // Share sheet dismissed or clipboard refused: nothing to do.
+    }
+  }
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(summary(read()))
+      flash("Summary copied.")
+    } catch {
+      flash("Copy didn't work on this device. Try Share instead.")
+    }
+  }
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([csv(read())], { type: "text/csv" }))
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `marketplace-sales-${new Date().toLocaleDateString("en-CA")}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+  const mailto = `mailto:?subject=${encodeURIComponent("Elijah's Marketplace sales")}&body=${encodeURIComponent(summary(st))}`
+
   const clear = () => {
     write({ ...st, sales: [] })
     setConfirming(false)
@@ -160,6 +224,17 @@ export default function SalesCounter() {
         </div>
       )}
 
+      <section className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 grid gap-3">
+        <h2 className="text-lg font-semibold">Send results</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" onClick={share} disabled={!st.sales.length} className="min-h-12 px-4 rounded-xl bg-red-800 font-semibold disabled:opacity-40">Share</button>
+          <a href={st.sales.length ? mailto : undefined} aria-disabled={!st.sales.length} className={`min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold flex items-center justify-center ${st.sales.length ? "" : "opacity-40 pointer-events-none"}`}>Email</a>
+          <button type="button" onClick={copy} disabled={!st.sales.length} className="min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold disabled:opacity-40">Copy summary</button>
+          <button type="button" onClick={download} disabled={!st.sales.length} className="min-h-12 px-4 rounded-xl bg-zinc-800 font-semibold disabled:opacity-40">Download CSV</button>
+        </div>
+        <p className="text-sm text-zinc-400" role="status" aria-live="polite">{note || "Share opens the iPad share sheet (Messages, Mail, Notes). Email opens a new message with the totals and sales log filled in."}</p>
+      </section>
+
       <section>
         <h2 className="text-lg font-semibold mb-2">Sales log</h2>
         {st.sales.length ? (
@@ -173,7 +248,7 @@ export default function SalesCounter() {
                     #{x.n} {label[x.k]} · {x.p} MP
                   </b>
                   <span className="text-zinc-400">
-                    {new Date(x.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+                    {timeOf(x.at)}
                   </span>
                 </li>
               ))}
